@@ -188,6 +188,6 @@ iOS では、Apple の「App Tracking Transparency（ATT）」により、他社
 
 制定日：2026年6月29日
 
-最終改定日：【公開日】
+最終改定日：2026年12月15日
 
 運営者：micsel
