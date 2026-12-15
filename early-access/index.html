@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先行プレイのご案内（Android）｜みちこれっ！</title>
+  <meta name="description" content="国道を走って集める、道のコレクションアプリ「みちこれっ！」Android版の先行プレイの参加方法のご案内です。">
+  <meta property="og:title" content="みちこれっ！ Android版 先行プレイのご案内">
+  <meta property="og:description" content="国道を走って集める、道のコレクションアプリ「みちこれっ！」。Android版を一足先に遊べます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.michicolle.jp/early-access/">
+  <meta property="og:image" content="https://www.michicolle.jp/early-access/images/feature.webp">
+  <link rel="icon" href="images/app_icon_small.webp" type="image/webp">
+  <style>
+    :root {
+      --navy: #1d4f79;
+      --navy-dark: #163d5e;
+      --orange: #c97f1e;
+      --orange-light: #e3a646;
+      --text: #24303c;
+      --muted: #5f6b77;
+      --line: #e3e8ee;
+      --card: #ffffff;
+      --bg: #ffffff;
+      --soft: #f4f6f8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 背景：アプリのアイコンを大きく斜めに固定表示 */
+    .bg-icon {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(130vmin, 1100px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-18deg);
+      background: url("images/app_icon.webp") center / cover no-repeat;
+      border-radius: 22%;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    a { color: var(--navy); }
+
+    /* ヘッダー */
+    .hero {
+      text-align: center;
+      padding: 56px 0 32px;
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22%;
+      box-shadow: 0 6px 20px rgba(29, 79, 121, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      margin: 12px 0 8px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+    .hero .lead {
+      margin: 0 auto;
+      max-width: 36em;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section { margin-top: 56px; }
+
+    h2 {
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--navy);
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      letter-spacing: 0.04em;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      margin: 10px auto 0;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+    .section-lead {
+      margin: -8px auto 24px;
+      max-width: 40em;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* 参加の手順のカード */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--navy);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(36, 48, 60, 0.08);
+    }
+    .step-num {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .step-num span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-num small {
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .step h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+    .step p { margin: 0 0 16px; }
+    .step .note {
+      margin-top: 12px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .button {
+      display: block;
+      margin-top: auto;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .button:hover, .button:focus-visible { background: var(--navy-dark); }
+    .url {
+      display: block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    /* アプリの紹介 */
+    .feature-image {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto 32px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .shot {
+      margin: 0;
+      padding: 16px 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(36, 48, 60, 0.06);
+      text-align: center;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .shot figcaption h3 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .shot figcaption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    .caution {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .caution h3 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
+    .caution ul { margin: 0; padding-left: 1.2em; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer nav a { margin: 0 8px; white-space: nowrap; }
+    footer p { margin: 12px 0 0; }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: 40px; }
+      .step { padding: 24px 18px 20px; }
+      .bg-icon { width: 150vmin; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-icon" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero">
+      <img class="hero-icon" src="images/app_icon_small.webp" alt="みちこれっ！のアイコン" width="96" height="96">
+      <div><span class="badge">Android版 先行プレイ</span></div>
+      <h1>みちこれっ！</h1>
+      <p class="lead">国道を走って集める、道のコレクションアプリ。<br>正式リリースの前に、Android版を一足先に遊んでみませんか？</p>
+    </header>
+
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">参加の手順</h2>
+      <p class="section-lead">かんたん2ステップで参加できます。</p>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-num"><span>1</span><small>STEP 1</small></div>
+          <h3>Googleグループに参加する</h3>
+          <p>先行プレイ用のGoogleグループに参加してください。グループに参加したGoogleアカウントで、アプリをダウンロードできるようになります。</p>
+          <a class="button" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener">Googleグループに参加する</a>
+          <a class="url" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener">https://groups.google.com/g/michicolle-close-test</a>
+          <p class="note">※ お使いのAndroid端末のGoogle Playと同じGoogleアカウントで参加してください。</p>
+        </article>
+
+        <article class="step">
+          <div class="step-num"><span>2</span><small>STEP 2</small></div>
+          <h3>アプリをダウンロードする</h3>
+          <p>アプリダウンロードがまだの場合は以下からダウンロードして下さい。</p>
+          <a class="button" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener">アプリをダウンロードする</a>
+          <a class="url" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener">https://play.google.com/apps/testing/jp.michicolle</a>
+          <p class="note">※ 開いたページで参加のボタンを押してから、表示されるGoogle Playのリンクよりインストールしてください。ページが開けない場合は、STEP 1のグループへの参加が反映されるまで数分お待ちください。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">みちこれっ！とは</h2>
+      <p class="section-lead">走った国道が、地図に残る。<br>全国の国道を走って集める、道のコレクションアプリです。</p>
+
+      <img class="feature-image" src="images/feature.webp" alt="みちこれっ！ 国道を走って集める、道のコレクション" width="1024" height="500">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="images/screenshot_1_map.webp" alt="走行中の国道が地図に表示される画面" width="540" height="960" loading="lazy">
+          <figcaption>
+            <h3>走るだけで自動で記録</h3>
+            <p>位置情報から、走った国道の区間を自動で判定して地図に記録します。ドライブやツーリングの後に、走った道がひと目でわかります。</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/screenshot_2_profile.webp" alt="総走行距離・踏破ルート・踏破率・称号が並ぶプロフィール画面" width="540" height="960" loading="lazy">
+          <figcaption>
+            <h3>踏破率・称号・レベル</h3>
+            <p>国道ごとの踏破率や走った国道の数を確かめられます。走った国道や距離に応じて称号を獲得し、レベルが上がります。</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/screenshot_3_ranking.webp" alt="国道ごとの順位と踏破率が並ぶランキング画面" width="540" height="960" loading="lazy">
+          <figcaption>
+            <h3>ランキング</h3>
+            <p>踏破した国道の数・称号の数・踏破率などで、ほかの利用者と競えます。ほかの利用者の名前は表示しません。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="caution">
+        <h3>ご注意</h3>
+        <ul>
+          <li>運転中はアプリを操作しないでください。交通ルールを守り、安全を確保してご利用ください。</li>
+          <li>ID・パスワードやメールアドレスの登録は不要です。「はじめる」をタップするだけで始められます。</li>
+          <li>不具合やご意見は、アプリのプロフィール画面の「お問い合わせ」からお送りください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <nav>
+        <a href="/teams/">利用規約</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+        <a href="/tokusho/">特定商取引法に基づく表記</a>
+        <a href="/support/">サポート</a>
+      </nav>
+      <p>&copy; 2026 micsel</p>
+    </footer>
+  </div>
+</body>
+</html>
