@@ -11,6 +11,14 @@
   <meta property="og:url" content="https://www.michicolle.jp/early-access/">
   <meta property="og:image" content="https://www.michicolle.jp/early-access/images/feature.webp">
   <link rel="icon" href="images/app_icon_small.webp" type="image/webp">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FZQV358GF3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FZQV358GF3');
+  </script>
   <style>
     :root {
       --navy: #1d4f79;
@@ -296,8 +304,8 @@
           <div class="step-num"><span>1</span><small>STEP 1</small></div>
           <h3>Googleグループに参加する</h3>
           <p>先行プレイ用のGoogleグループに参加してください。グループに参加したGoogleアカウントで、アプリをダウンロードできるようになります。</p>
-          <a class="button" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener">Googleグループに参加する</a>
-          <a class="url" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener">https://groups.google.com/g/michicolle-close-test</a>
+          <a class="button" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener" data-ga-event="join_group_click" data-ga-position="button">Googleグループに参加する</a>
+          <a class="url" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener" data-ga-event="join_group_click" data-ga-position="url">https://groups.google.com/g/michicolle-close-test</a>
           <p class="note">※ お使いのAndroid端末のGoogle Playと同じGoogleアカウントで参加してください。</p>
         </article>
 
@@ -305,8 +313,8 @@
           <div class="step-num"><span>2</span><small>STEP 2</small></div>
           <h3>アプリをダウンロードする</h3>
           <p>アプリダウンロードがまだの場合は以下からダウンロードして下さい。</p>
-          <a class="button" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener">アプリをダウンロードする</a>
-          <a class="url" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener">https://play.google.com/apps/testing/jp.michicolle</a>
+          <a class="button" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener" data-ga-event="download_click" data-ga-position="button">アプリをダウンロードする</a>
+          <a class="url" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener" data-ga-event="download_click" data-ga-position="url">https://play.google.com/apps/testing/jp.michicolle</a>
           <p class="note">※ 開いたページで参加のボタンを押してから、表示されるGoogle Playのリンクよりインストールしてください。ページが開けない場合は、STEP 1のグループへの参加が反映されるまで数分お待ちください。</p>
         </article>
       </div>
@@ -362,5 +370,14 @@
       <p>&copy; 2026 micsel</p>
     </footer>
   </div>
+
+  <script>
+    // 参加リンクのクリックを GA4 のイベントとして送る（link_position でボタン／URL表記を区別する）
+    document.querySelectorAll('a[data-ga-event]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', link.dataset.gaEvent, { link_position: link.dataset.gaPosition });
+      });
+    });
+  </script>
 </body>
 </html>
