@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>みちこれっ！｜国道を走って集める、道のコレクションアプリ</title>
+  <meta name="description" content="「みちこれっ！」は、走った国道を地図に残していくアプリです。ドライブもツーリングも、国道を集める旅に。iPhone版配信中、Android版は先行プレイ参加者を募集しています。">
+  <meta property="og:title" content="みちこれっ！ 国道を走って集める、道のコレクションアプリ">
+  <meta property="og:description" content="いつもとは違う、特別な道を。走った国道を地図に残していくアプリ「みちこれっ！」。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.michicolle.jp/">
+  <meta property="og:image" content="https://www.michicolle.jp/images/feature.webp">
+  <link rel="canonical" href="https://www.michicolle.jp/">
+  <link rel="icon" href="images/app_icon_small.webp" type="image/webp">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FZQV358GF3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FZQV358GF3');
+  </script>
+  <style>
+    :root {
+      --navy: #1d4f79;
+      --navy-dark: #163d5e;
+      --orange: #c97f1e;
+      --orange-light: #e3a646;
+      --text: #24303c;
+      --muted: #5f6b77;
+      --line: #e3e8ee;
+      --card: #ffffff;
+      --bg: #ffffff;
+      --soft: #f4f6f8;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    a { color: var(--navy); }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .page {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 60px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 22%; }
+    .header-nav { display: flex; gap: 20px; font-size: 0.92rem; }
+    .header-nav a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .header-nav a:hover, .header-nav a:focus-visible { color: var(--navy); }
+
+    /* ファーストビュー */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #eef4f9 0%, #ffffff 60%, #fdf5ea 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -12%;
+      width: min(90vmin, 760px);
+      aspect-ratio: 1;
+      transform: translateY(-50%) rotate(-18deg);
+      background: url("images/app_icon.webp") center / cover no-repeat;
+      border-radius: 22%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero .page {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22%;
+      box-shadow: 0 6px 20px rgba(29, 79, 121, 0.18);
+    }
+    .catch {
+      margin: 20px 0 0;
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      margin: 4px 0 12px;
+      color: var(--navy);
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+    .hero .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-shot {
+      justify-self: center;
+      width: 100%;
+      max-width: 300px;
+    }
+    .hero-shot img {
+      display: block;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 48px rgba(29, 79, 121, 0.22);
+    }
+
+    /* ダウンロードのボタン */
+    .stores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .store {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 220px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      line-height: 1.4;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .store small { font-size: 0.78rem; }
+    .store strong { font-size: 1.05rem; }
+    .store-ios {
+      background: var(--navy);
+      color: #fff;
+    }
+    .store-ios:hover, .store-ios:focus-visible { background: var(--navy-dark); }
+    .store-android {
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--orange);
+    }
+    .store-android small { color: var(--orange); font-weight: 700; }
+    .store-android:hover, .store-android:focus-visible { background: #fdf5ea; }
+    .store-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    section { padding: 72px 0 0; }
+
+    h2 {
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--navy);
+      font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+      letter-spacing: 0.04em;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      margin: 10px auto 0;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+    .section-lead {
+      margin: -8px auto 32px;
+      max-width: 40em;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* アプリの紹介 */
+    .feature-image {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .highlights {
+      display: grid;
+      gap: 56px;
+      margin-top: 56px;
+    }
+    .highlight {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .highlight:nth-child(even) { grid-template-columns: 1fr 260px; }
+    .highlight:nth-child(even) .highlight-shot { order: 2; }
+    .highlight-shot img {
+      display: block;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(36, 48, 60, 0.12);
+    }
+    .highlight-num {
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+    }
+    .highlight h3 {
+      margin: 4px 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+      line-height: 1.5;
+    }
+    .highlight p { margin: 0; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--navy);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(36, 48, 60, 0.06);
+    }
+    .feature h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .feature p { margin: 0; font-size: 0.95rem; }
+
+    /* Android版の先行プレイ */
+    .android {
+      padding: 40px 32px;
+      background: linear-gradient(160deg, #fdf5ea 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--orange);
+      border-radius: 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .android h2 { margin-top: 16px; }
+    .android p { margin: 0 auto 16px; max-width: 36em; }
+    .button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 32px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .button:hover, .button:focus-visible { background: #a96915; }
+    .android .note {
+      margin-top: 16px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* パスポートプラン */
+    .plan {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      background: var(--soft);
+      border-radius: 16px;
+    }
+    .plan ul { margin: 0 0 12px; padding-left: 1.2em; }
+    .plan p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .caution {
+      max-width: 720px;
+      margin: 32px auto 0;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .caution h3 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
+    .caution ul { margin: 0; padding-left: 1.2em; }
+
+    footer {
+      margin-top: 72px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer nav a { margin: 0 8px; white-space: nowrap; }
+    footer p { margin: 12px 0 0; }
+
+    /* タブレット */
+    @media (max-width: 860px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .highlight,
+      .highlight:nth-child(even) { grid-template-columns: 200px 1fr; gap: 32px; }
+      .highlight:nth-child(even) .highlight-shot { order: 0; }
+    }
+
+    /* スマートフォン */
+    @media (max-width: 640px) {
+      .header-nav { display: none; }
+      .hero .page {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 40px;
+        padding-bottom: 48px;
+        text-align: center;
+      }
+      .hero::before { right: 50%; transform: translate(50%, -50%) rotate(-18deg); width: 150vmin; }
+      .hero-icon { width: 80px; height: 80px; }
+      .stores { flex-direction: column; align-items: stretch; }
+      .store { min-width: 0; }
+      /* POINT 1 と同じ画像が続くため、スマートフォンでは出さない */
+      .hero-shot { display: none; }
+      section { padding-top: 56px; }
+      .highlights { gap: 40px; margin-top: 40px; }
+      .highlight,
+      .highlight:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+      .highlight-shot { width: 70%; max-width: 240px; margin: 0 auto; }
+      .highlight-text { text-align: center; }
+      .highlight p { text-align: left; }
+      .features { grid-template-columns: 1fr; }
+      .android { padding: 32px 18px; }
+      .android p { text-align: left; }
+      .button { display: block; }
+      .plan { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page">
+      <a class="brand" href="/">
+        <img src="images/app_icon_small.webp" alt="" width="36" height="36">
+        みちこれっ！
+      </a>
+      <nav class="header-nav" aria-label="ページ内">
+        <a href="#about">特長</a>
+        <a href="#android">Android版</a>
+        <a href="/support/">サポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="page">
+        <div class="hero-text">
+          <img class="hero-icon" src="images/app_icon_small.webp" alt="みちこれっ！のアイコン" width="88" height="88">
+          <p class="catch">いつもとは違う、特別な道を。</p>
+          <h1>みちこれっ！</h1>
+          <p class="lead">ドライブもツーリングも、国道を集める旅に。<br>走った国道を地図に残していく、道のコレクションアプリです。</p>
+          <div class="stores">
+            <a class="store store-ios" href="https://apps.apple.com/jp/app/id6785662187" target="_blank" rel="noopener" data-ga-event="store_click" data-ga-position="hero_ios">
+              <small>iPhone版</small>
+              <strong>App Storeでダウンロード</strong>
+            </a>
+            <a class="store store-android" href="#android" data-ga-event="android_section_click" data-ga-position="hero_android">
+              <small>Android版 テスト中</small>
+              <strong>先行プレイに参加する</strong>
+            </a>
+          </div>
+          <p class="store-note">基本無料（アプリ内課金あり）</p>
+        </div>
+        <div class="hero-shot">
+          <img src="images/screenshot_1_map.webp" alt="走った国道が地図に表示される画面" width="540" height="960">
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">みちこれっ！とは</h2>
+        <p class="section-lead">いつもの道も、旅先の道も、あなたのコレクションに。<br>全国の国道を走って集めるアプリです。</p>
+
+        <img class="feature-image" src="images/feature.webp" alt="みちこれっ！ 国道を走って集める、道のコレクション" width="1024" height="500" loading="lazy">
+
+        <div class="highlights">
+          <article class="highlight">
+            <div class="highlight-shot">
+              <img src="images/screenshot_1_map.webp" alt="走行中の国道が地図に表示される画面" width="540" height="960" loading="lazy">
+            </div>
+            <div class="highlight-text">
+              <span class="highlight-num">POINT 1</span>
+              <h3>走った区間を自動で判定</h3>
+              <p>位置情報から、走った国道の区間を判定して地図に記録します。位置情報の利用を「常に許可」にすると、アプリを閉じている間も記録できます。</p>
+            </div>
+          </article>
+          <article class="highlight">
+            <div class="highlight-shot">
+              <img src="images/screenshot_2_profile.webp" alt="総走行距離・踏破ルート・踏破率・称号が並ぶプロフィール画面" width="540" height="960" loading="lazy">
+            </div>
+            <div class="highlight-text">
+              <span class="highlight-num">POINT 2</span>
+              <h3>踏破率で、次の行き先が見つかる</h3>
+              <p>国道ごとの踏破率や、走った国道の数を確認できます。まだ走っていない区間が、次の旅のきっかけになります。走った国道や距離に応じて称号を獲得し、レベルも上がります。</p>
+            </div>
+          </article>
+          <article class="highlight">
+            <div class="highlight-shot">
+              <img src="images/screenshot_3_ranking.webp" alt="国道ごとの順位と踏破率が並ぶランキング画面" width="540" height="960" loading="lazy">
+            </div>
+            <div class="highlight-text">
+              <span class="highlight-num">POINT 3</span>
+              <h3>ランキングで競う</h3>
+              <p>踏破した国道の数、称号の数、踏破率などで競えます。表示されるのは、ご自身の順位と1つ上の順位までの差だけ。ほかの利用者の名前は表示しません。参加は設定でいつでもやめられます。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">ほかにも</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>旅の写真</h3>
+            <p>写真を、走った場所と一緒に残せます。写真は端末の中にだけ保存し、サーバーには送りません。</p>
+          </div>
+          <div class="feature">
+            <h3>登録は不要</h3>
+            <p>ID・パスワードやメールアドレスの登録はいりません。「はじめる」をタップするだけで始められます。</p>
+          </div>
+          <div class="feature">
+            <h3>記録できる国道に制限なし</h3>
+            <p>記録できる国道の数に、有料プランによる制限はありません。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="android" aria-labelledby="android-title">
+        <div class="android">
+          <span class="badge">Android版 テスト中</span>
+          <h2 id="android-title">Android版の先行プレイに参加しませんか？</h2>
+          <p>Android版は現在、Google Playでのテスト中です。正式リリースに向けて、一足先に遊んでいただける方を募集しています。参加はかんたん2ステップ。ぜひ走った国道を集めてみてください。</p>
+          <a class="button" href="/early-access/" data-ga-event="early_access_click" data-ga-position="android_section">参加の手順を見る</a>
+          <p class="note">※ 不具合やご意見は、アプリのプロフィール画面の「お問い合わせ」からお送りください。</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="plan-title">
+        <h2 id="plan-title">パスポートプラン</h2>
+        <div class="plan">
+          <ul>
+            <li>広告の非表示</li>
+            <li>写真のロゴの非表示</li>
+            <li>GPXファイルのインポート（過去に走った記録を地図に表示します。踏破率・称号・ランキングには含まれません）</li>
+            <li>パスポートバッジ</li>
+          </ul>
+          <p>有料・自動更新のプランです。月額と年額のプランがあります。料金はアプリの購入画面でご確認ください。</p>
+        </div>
+
+        <div class="caution">
+          <h3>ご注意</h3>
+          <ul>
+            <li>運転中はアプリを操作しないでください。交通ルールを守り、安全を確保してご利用ください。</li>
+            <li>GPSの精度や通信環境などにより、判定に誤差が出ることがあります。</li>
+            <li>位置情報を継続して使うと、バッテリーの消費が増えます。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="page">
+      <nav>
+        <a href="/teams/">利用規約</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+        <a href="/tokusho/">特定商取引法に基づく表記</a>
+        <a href="/support/">サポート</a>
+      </nav>
+      <p>&copy; 2026 micsel</p>
+    </div>
+  </footer>
+
+  <script>
+    // ダウンロード・先行プレイへのリンクのクリックを GA4 のイベントとして送る（link_position で設置場所を区別する）
+    document.querySelectorAll('a[data-ga-event]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', link.dataset.gaEvent, { link_position: link.dataset.gaPosition });
+      });
+    });
+  </script>
+</body>
+</html>
