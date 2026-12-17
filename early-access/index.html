@@ -209,6 +209,30 @@
       word-break: break-all;
     }
 
+    /* PC・タブレットで、Android端末から読み取ってもらうためのQRコード */
+    .qr {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .qr img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .qr p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
     /* アプリの紹介 */
     .feature-image {
       display: block;
@@ -282,6 +306,11 @@
       .step { padding: 24px 18px 20px; }
       .bg-icon { width: 150vmin; }
     }
+
+    /* スマートフォンでは自分の端末のQRコードを読み取れないため出さない */
+    @media (max-width: 640px) {
+      .qr { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -306,6 +335,10 @@
           <p>先行プレイ用のGoogleグループに参加してください。グループに参加したGoogleアカウントで、アプリをダウンロードできるようになります。</p>
           <a class="button" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener" data-ga-event="join_group_click" data-ga-position="button">Googleグループに参加する</a>
           <a class="url" href="https://groups.google.com/g/michicolle-close-test" target="_blank" rel="noopener" data-ga-event="join_group_click" data-ga-position="url">https://groups.google.com/g/michicolle-close-test</a>
+          <div class="qr">
+            <img src="images/qr_join_group.png" alt="Googleグループの参加ページを開くQRコード" width="96" height="96">
+            <p>Android端末のカメラで読み取ると、<br>Googleグループのページが開きます。</p>
+          </div>
           <p class="note">※ お使いのAndroid端末のGoogle Playと同じGoogleアカウントで参加してください。</p>
         </article>
 
@@ -315,6 +348,10 @@
           <p>アプリダウンロードがまだの場合は以下からダウンロードして下さい。</p>
           <a class="button" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener" data-ga-event="download_click" data-ga-position="button">アプリをダウンロードする</a>
           <a class="url" href="https://play.google.com/apps/testing/jp.michicolle" target="_blank" rel="noopener" data-ga-event="download_click" data-ga-position="url">https://play.google.com/apps/testing/jp.michicolle</a>
+          <div class="qr">
+            <img src="images/qr_download.png" alt="アプリのダウンロードのページを開くQRコード" width="96" height="96">
+            <p>Android端末のカメラで読み取ると、<br>ダウンロードのページが開きます。</p>
+          </div>
           <p class="note">※ 開いたページで参加のボタンを押してから、表示されるGoogle Playのリンクよりインストールしてください。ページが開けない場合は、STEP 1のグループへの参加が反映されるまで数分お待ちください。</p>
         </article>
       </div>
