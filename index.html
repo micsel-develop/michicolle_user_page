@@ -164,19 +164,21 @@
       flex-direction: column;
       justify-content: center;
       min-width: 220px;
-      padding: 10px 20px;
+      height: 54px;
+      padding: 0 20px;
       border-radius: 12px;
       text-decoration: none;
-      line-height: 1.4;
+      line-height: 1.3;
       transition: background-color 0.2s, border-color 0.2s;
     }
     .store small { font-size: 0.78rem; }
     .store strong { font-size: 1.05rem; }
-    .store-ios {
-      background: var(--navy);
-      color: #fff;
+    /* App Storeの公式バッジ（Appleのマーケティングツールで作成したものをそのまま使う） */
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
     }
-    .store-ios:hover, .store-ios:focus-visible { background: var(--navy-dark); }
+    .store-badge img { display: block; width: auto; height: 54px; }
     .store-android {
       background: #fff;
       color: var(--navy);
@@ -188,6 +190,30 @@
       margin: 12px 0 0;
       color: var(--muted);
       font-size: 0.85rem;
+    }
+
+    /* PC・タブレットで、スマートフォンから読み取ってもらうためのQRコード */
+    .store-qr {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .store-qr img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .android .store-qr { justify-content: center; text-align: left; }
+    .store-qr p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
     }
 
     section { padding: 72px 0 0; }
@@ -258,6 +284,23 @@
     }
     .highlight p { margin: 0; }
 
+    /* バッジ */
+    .badge-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .badge-steps img { display: block; width: 100%; }
+    .badge-routes { margin-top: 24px; }
+    .badge-caption {
+      margin: 4px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -311,6 +354,7 @@
       transition: background-color 0.2s;
     }
     .button:hover, .button:focus-visible { background: #a96915; }
+    .android .store-qr p { margin: 0; max-width: none; }
     .android .note {
       margin-top: 16px;
       margin-bottom: 0;
@@ -372,8 +416,10 @@
       }
       .hero::before { right: 50%; transform: translate(50%, -50%) rotate(-18deg); width: 150vmin; }
       .hero-icon { width: 80px; height: 80px; }
-      .stores { flex-direction: column; align-items: stretch; }
-      .store { min-width: 0; }
+      .stores { flex-direction: column; align-items: center; }
+      .store { min-width: 0; width: 100%; max-width: 320px; }
+      /* スマートフォンでは自分の端末のQRコードを読み取れないため出さない */
+      .store-qr { display: none; }
       /* POINT 1 と同じ画像が続くため、スマートフォンでは出さない */
       .hero-shot { display: none; }
       section { padding-top: 56px; }
@@ -383,6 +429,7 @@
       .highlight-shot { width: 70%; max-width: 240px; margin: 0 auto; }
       .highlight-text { text-align: center; }
       .highlight p { text-align: left; }
+      .badge-steps { grid-template-columns: repeat(3, 1fr); gap: 4px; }
       .features { grid-template-columns: 1fr; }
       .android { padding: 32px 18px; }
       .android p { text-align: left; }
@@ -415,9 +462,8 @@
           <h1>みちこれっ！</h1>
           <p class="lead">ドライブもツーリングも、国道を集める旅に。<br>走った国道を地図に残していく、道のコレクションアプリです。</p>
           <div class="stores">
-            <a class="store store-ios" href="https://apps.apple.com/jp/app/id6785662187" target="_blank" rel="noopener" data-ga-event="store_click" data-ga-position="hero_ios">
-              <small>iPhone版</small>
-              <strong>App Storeでダウンロード</strong>
+            <a class="store-badge" href="https://apps.apple.com/jp/app/id6785662187" target="_blank" rel="noopener" data-ga-event="store_click" data-ga-position="hero_ios">
+              <img src="images/app-store-badge.svg" alt="App Storeからダウンロード" width="147" height="54">
             </a>
             <a class="store store-android" href="#android" data-ga-event="android_section_click" data-ga-position="hero_android">
               <small>Android版 テスト中</small>
@@ -425,6 +471,10 @@
             </a>
           </div>
           <p class="store-note">基本無料（アプリ内課金あり）</p>
+          <div class="store-qr">
+            <img src="images/app-store-qr.png" alt="App Storeのみちこれっ！のページを開くQRコード" width="96" height="96">
+            <p>iPhoneのカメラで読み取ると、<br>App Storeのページが開きます。</p>
+          </div>
         </div>
         <div class="hero-shot">
           <img src="images/screenshot_1_map.webp" alt="走った国道が地図に表示される画面" width="540" height="960">
@@ -473,6 +523,31 @@
         </div>
       </section>
 
+      <section aria-labelledby="badges-title">
+        <h2 id="badges-title">バッジを集めよう</h2>
+        <p class="section-lead">国道ごとに、走った割合に応じてバッジが変わります。<br>全国の国道のバッジを集めてみてください。</p>
+
+        <div class="badge-steps" aria-label="国道1号のバッジ">
+          <img src="images/badges/001_2way_entry.webp" alt="国道1号のバッジ（青）" width="256" height="170" loading="lazy">
+          <img src="images/badges/001_10p_beginner.webp" alt="国道1号のバッジ（緑）" width="256" height="170" loading="lazy">
+          <img src="images/badges/001_25p_runner.webp" alt="国道1号のバッジ（銅）" width="256" height="170" loading="lazy">
+          <img src="images/badges/001_50p_traveler.webp" alt="国道1号のバッジ（銀）" width="256" height="170" loading="lazy">
+          <img src="images/badges/001_75p_expert.webp" alt="国道1号のバッジ（金）" width="256" height="170" loading="lazy">
+          <img src="images/badges/001_100p_master.webp" alt="国道1号のバッジ（紫）" width="256" height="170" loading="lazy">
+        </div>
+        <p class="badge-caption">国道1号のバッジ</p>
+
+        <div class="badge-steps badge-routes" aria-label="いろいろな国道のバッジ">
+          <img src="images/badges/004_100p_master.webp" alt="国道4号のバッジ" width="256" height="170" loading="lazy">
+          <img src="images/badges/017_2way_entry.webp" alt="国道17号のバッジ" width="256" height="170" loading="lazy">
+          <img src="images/badges/020_75p_expert.webp" alt="国道20号のバッジ" width="256" height="170" loading="lazy">
+          <img src="images/badges/058_50p_traveler.webp" alt="国道58号のバッジ" width="256" height="170" loading="lazy">
+          <img src="images/badges/246_25p_runner.webp" alt="国道246号のバッジ" width="256" height="170" loading="lazy">
+          <img src="images/badges/334_10p_beginner.webp" alt="国道334号のバッジ" width="256" height="170" loading="lazy">
+        </div>
+        <p class="badge-caption">いろいろな国道のバッジ</p>
+      </section>
+
       <section aria-labelledby="features-title">
         <h2 id="features-title">ほかにも</h2>
         <div class="features">
@@ -497,6 +572,10 @@
           <h2 id="android-title">Android版の先行プレイに参加しませんか？</h2>
           <p>Android版は現在、Google Playでのテスト中です。正式リリースに向けて、一足先に遊んでいただける方を募集しています。参加はかんたん2ステップ。ぜひ走った国道を集めてみてください。</p>
           <a class="button" href="/early-access/" data-ga-event="early_access_click" data-ga-position="android_section">参加の手順を見る</a>
+          <div class="store-qr">
+            <img src="images/early-access-qr.png" alt="先行プレイの参加の手順のページを開くQRコード" width="96" height="96" loading="lazy">
+            <p>Androidのカメラで読み取ると、<br>参加の手順のページが開きます。</p>
+          </div>
           <p class="note">※ 不具合やご意見は、アプリのプロフィール画面の「お問い合わせ」からお送りください。</p>
         </div>
       </section>
